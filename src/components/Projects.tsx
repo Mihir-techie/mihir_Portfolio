@@ -4,6 +4,20 @@ import { Button } from "@/components/ui/button";
 const Projects = () => {
   const projects = [
     {
+      title: "TDS — Hybrid Network & Host IDS",
+      description: "A distributed intrusion-detection system that streams network and host telemetry through Redis Streams. It combines deterministic signatures and file-integrity monitoring with optional ONNX Isolation Forest scoring, backed by a PostgreSQL alert API.",
+      tags: ["Python", "Redis Streams", "PostgreSQL", "ONNX", "Docker"],
+      githubUrl: "https://github.com/Mihir-techie/IDS",
+      category: "Security"
+    },
+    {
+      title: "MultiAgent PR-Orchestrator",
+      description: "A webhook-driven, cost-aware pull request review pipeline. LangGraph coordinates code and security reviews; Celery and Redis handle background work, while diff guardrails, model routing, rate limits, and telemetry help keep reviews reliable and observable.",
+      tags: ["Python", "LangGraph", "Celery", "Redis", "Groq", "React", "Docker"],
+      githubUrl: "https://github.com/Mihir-techie/pr-orchestrator",
+      category: "AI / Developer Tools"
+    },
+    {
       title: "Dual Loop — Mental Wellness AI",
       description: "Story: Built during my Upskalor internship to help people fight depression & anxiety. A dual-loop system that listens to mood signals, runs CBT-style reflection prompts, and adapts responses with ML — turning lonely nights into guided self-care sessions.",
       tags: ["Python", "ML", "NLP", "Flask", "Mental Health AI"],
@@ -113,25 +127,26 @@ const Projects = () => {
           {projects.map((project, index) => (
             <div
               key={index}
-              className="glass-card card-3d p-5 sm:p-6 rounded-2xl group animate-scale-in relative overflow-hidden"
+              className="glass-card card-3d flex h-full flex-col rounded-2xl border border-border/50 p-5 sm:p-6 group animate-scale-in relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10"
               style={{ animationDelay: `${index * 0.08}s` }}
             >
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 via-primary/0 to-accent/0 group-hover:from-primary/10 group-hover:to-accent/10 transition-all duration-500 pointer-events-none" />
-              <div className="mb-3 sm:mb-4">
-                <span className="text-xs font-semibold text-primary bg-primary/10 px-2.5 sm:px-3 py-1 rounded-full">
+              <div className="relative z-10 mb-3 sm:mb-4">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold text-primary bg-primary/10 px-2.5 sm:px-3 py-1 rounded-full">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                   {project.category}
                 </span>
               </div>
               
-              <h3 className="text-lg sm:text-xl font-bold mb-2 sm:mb-3 group-hover:text-primary transition-colors line-clamp-2">
+              <h3 className="relative z-10 text-lg sm:text-xl font-bold mb-2 sm:mb-3 group-hover:text-primary transition-colors line-clamp-2">
                 {project.title}
               </h3>
               
-              <p className="text-muted-foreground mb-3 sm:mb-4 text-xs sm:text-sm leading-relaxed line-clamp-3">
+              <p className="relative z-10 text-muted-foreground mb-4 text-xs sm:text-sm leading-relaxed">
                 {project.description}
               </p>
               
-              <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4">
+              <div className="relative z-10 flex flex-wrap gap-1.5 sm:gap-2 mb-5">
                 {project.tags.slice(0, 3).map((tag, tagIndex) => (
                   <span
                     key={tagIndex}
@@ -147,7 +162,7 @@ const Projects = () => {
                 )}
               </div>
               
-              <div className="flex gap-2 sm:gap-3">
+              <div className="relative z-10 mt-auto flex gap-2 sm:gap-3">
                 {project.liveUrl && (
                   <Button
                     variant="default"

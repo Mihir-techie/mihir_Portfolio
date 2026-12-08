@@ -1,7 +1,6 @@
 import { Github, Linkedin, Mail, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profilePhoto from "@/assets/profile-photo.jpg";
-import { downloadCV } from "@/utils/downloadCV";
 
 const Hero = () => {
   return (
@@ -38,9 +37,11 @@ const Hero = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start animate-fade-in" style={{ animationDelay: "0.4s" }}>
-              <Button variant="default" size="lg" className="gap-2 hover-glow w-full sm:w-auto" onClick={downloadCV}>
-                <Download className="w-5 h-5" />
-                Download CV
+              <Button variant="default" size="lg" className="gap-2 hover-glow w-full sm:w-auto" asChild>
+                <a href="/Mihir_Kumar_Panigrahi_Resume.pdf" download="Mihir_Kumar_Panigrahi_Resume.pdf">
+                  <Download className="w-5 h-5" />
+                  Download CV
+                </a>
               </Button>
               <Button variant="outline" size="lg" className="gap-2 w-full sm:w-auto" asChild>
                 <a href="#contact">

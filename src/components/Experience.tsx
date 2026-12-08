@@ -23,22 +23,24 @@ const Experience = () => {
               </div>
               <div className="flex-1">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                  <h3 className="text-xl sm:text-2xl font-bold">AI & Machine Learning Developer</h3>
-                  <span className="text-sm text-primary font-medium mt-1 sm:mt-0">4 Months • Paid</span>
+                  <h3 className="text-xl sm:text-2xl font-bold">Developer Intern</h3>
+                  <span className="text-sm text-primary font-medium mt-1 sm:mt-0">Dec 2025 – Sep 2026</span>
                 </div>
-                <p className="text-primary font-medium mb-2">Upskalor Builder Community</p>
+                <p className="text-primary font-medium mb-3">Upskalor Technologies LLP</p>
                 <p className="text-muted-foreground mb-3 text-sm sm:text-base">
-                  Worked as a paid intern building AI and Machine Learning solutions. Shipped production-ready
-                  ML models and contributed to real-world AI projects within the builder community.
+                  Built production AI voice and developer tools, with a focus on reliable backend workflows,
+                  cost-aware LLM integrations, and operational visibility.
                 </p>
-                <div className="border-l-2 border-primary/40 pl-3 mb-4 text-sm text-muted-foreground italic">
-                  Flagship build: <span className="text-foreground font-semibold not-italic">Dual Loop</span> — an AI companion for people fighting depression and anxiety.
-                  Designed a dual-feedback system: one loop captures emotional signals, the other adapts CBT-style
-                  prompts using NLP and ML. Built end-to-end with Python, Flask and a clean React UI so users
-                  feel heard, not analyzed.
-                </div>
+                <ul className="mb-5 space-y-2.5 text-sm text-muted-foreground">
+                  <li>Architected and maintained Sahayak, a production Odia AI voice assistant using FastAPI, Bolna, Plivo, Sarvam AI, Redis, and MongoDB.</li>
+                  <li>Expanded the system with WhatsApp-based Owner-Worker task dispatch and a Customer-Owner AI agent for inbound call workflows.</li>
+                  <li>Developed outbound calling APIs for custom E.164-validated numbers, with logging and automated fallbacks.</li>
+                  <li>Built a LangGraph multi-agent PR review system for code quality and security reviews, triggered by GitHub webhooks.</li>
+                  <li>Implemented Groq Token Bucket and Redis-backed IP rate limiting; optimized LLM context with diff truncation and payload guardrails, and offloaded reviews to Celery and Redis workers.</li>
+                  <li>Delivered Dockerized services and a React dashboard with database telemetry for API latency, token usage, and inference cost.</li>
+                </ul>
                 <div className="flex flex-wrap gap-2">
-                  {["AI Development", "Machine Learning", "NLP", "Python", "Flask", "Mental Health AI"].map((tag) => (
+                  {["FastAPI", "LangGraph", "Celery", "Redis", "Groq API", "React", "Docker"].map((tag) => (
                     <span key={tag} className="px-2.5 sm:px-3 py-1 bg-muted/50 rounded-md text-xs sm:text-sm hover:bg-muted transition-all duration-300 hover:scale-105">
                       {tag}
                     </span>
